@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT / Gemini / Claude — AI比較ガイド 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:    #ffffff;
+  --bg2:   #f7f7f7;
+  --bg3:   #efefed;
+  --ink:   #111111;
+  --ink2:  #333333;
+  --ink3:  #555555;
+  --ink4:  #777777;
+  --rule:  #e4e4e4;
+  --rule2: #cccccc;
+  --gpt:   #222222;
+  --gem:   #1a6db5;
+  --cla:   #4b42c8;
+
+  --sans: 'Noto Sans JP', sans-serif;
+  --mono: 'DM Mono', monospace;
+  --r:    6px;
+  --pad:  clamp(24px, 5vw, 72px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+.hd {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+  height: 54px;
+  display: flex; align-items: center;
+  padding: 0 var(--pad);
+  justify-content: space-between;
+}
+.hd-logo { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.hd-date { font-size: 11px; color: var(--ink3); font-family: var(--mono); }
+
+/* ── HERO ── */
+.hero { padding: 52px var(--pad) 44px; border-bottom: 1px solid var(--rule); }
+.eye { font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink3); margin-bottom: 14px; }
+.hero-h1 { font-size: clamp(26px, 4.5vw, 48px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.c-gpt { color: var(--gpt); }
+.c-gem { color: var(--gem); }
+.c-cla { color: var(--cla); }
+.sep { color: var(--rule2); font-weight: 300; margin: 0 10px; }
+
+/* ── TRIO ── */
+.trio { display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid var(--rule); }
+.trio-item { padding: 18px var(--pad); border-right: 1px solid var(--rule); display: flex; align-items: center; gap: 12px; }
+.trio-item:last-child { border-right: none; }
+.trio-dot { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; flex-shrink: 0; }
+.trio-name  { font-size: 14px; font-weight: 700; }
+.trio-model { font-size: 10px; color: var(--ink3); margin-top: 1px; font-family: var(--mono); }
+
+/* ── SECTION ── */
+.sec { padding: 52px var(--pad); border-bottom: 1px solid var(--rule); }
+.sec.alt { background: var(--bg2); }
+.sec-eye { font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink3); margin-bottom: 28px; }
+
+/* ── STICKY BAR（凡例 + テーブルヘッダーをまとめて固定） ── */
+.sticky-bar {
+  position: sticky;
+  top: 54px; /* サイトヘッダーの高さ分下にずらす */
+  z-index: 90;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--ink);
+  padding: 12px var(--pad) 0;
+}
+
+/* ── LEGEND ── */
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; align-items: center; }
+.legend-label { font-size: 11px; color: var(--ink3); }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink3); }
+
+/* テーブルヘッダー行（sticky-bar内に移動） */
+.sticky-col-head {
+  display: grid;
+  grid-template-columns: 22% 26% 26% 26%;
+  padding-bottom: 10px;
+}
+.sch-cell {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  text-align: center; color: var(--ink3);
+}
+.sch-cell:first-child { text-align: left; color: transparent; } /* 左列は空欄 */
+.sch-cell.h-gpt { color: var(--gpt); }
+.sch-cell.h-gem { color: var(--gem); }
+.sch-cell.h-cla { color: var(--cla); }
+
+/* ── COMPARE TABLE ── */
+.tbl-wrap { overflow-x: auto; }
+.compare { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 560px; }
+.compare colgroup col:first-child       { width: 22%; }
+.compare colgroup col:not(:first-child) { width: 26%; }
+
+/* theadは非表示にしてsticky-barに役割を移す */
+.compare thead { display: none; }
+.compare thead th {
+  padding: 10px 16px 14px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  border-bottom: 2px solid var(--ink); text-align: center;
+}
+.compare thead th:first-child { text-align: left; padding-left: 0; }
+.compare thead .h-gpt { color: var(--gpt); }
+.compare thead .h-gem { color: var(--gem); }
+.compare thead .h-cla { color: var(--cla); }
+
+.compare tbody tr { border-bottom: 1px solid var(--rule); }
+.compare tbody tr:hover { background: var(--bg2); }
+.compare tbody tr.grp td {
+  background: var(--bg3); padding: 8px 16px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink3); border-top: 1px solid var(--rule2);
+  text-align: center;
+}
+.compare tbody tr.grp td:not(:first-child) { border-left: 1px solid var(--rule); }
+
+.compare td { padding: 18px 16px; vertical-align: middle; font-size: 13px; line-height: 1.6; word-break: break-word; }
+.compare td:first-child { padding-left: 0; font-weight: 500; color: var(--ink); vertical-align: top; padding-top: 20px; }
+.row-sub { display: block; font-size: 11px; font-weight: 400; color: var(--ink3); margin-top: 2px; }
+.compare td:not(:first-child) { text-align: center; border-left: 1px solid var(--rule); }
+
+/*
+  ─── PILL SYSTEM: タイポグラフィのみで4段階を表現 ───
+
+  ◎ 優れている  → 大きい・太字・黒・下線なし  (15px / 700)
+  ○ 対応       → 普通・中太・濃いグレー       (13px / 500)
+  △ 限定的     → 小さめ・細字・薄いグレー     (12px / 400 / italic)
+  × 非対応     → 一番小さい・最も薄い         (11px / 400 / strike)
+  ⚠ 終了・注意 → 取り消し線・薄い            (12px / 400 / line-through)
+*/
+
+/* ◎ BEST — 存在感MAX: 大きい・極太・黒 */
+.pb {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+/* ○ GOOD — 中くらい・中太・濃いグレー */
+.pg {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink2);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+/* △ MID — やや小さめ・斜体・グレー（最低限読める濃さ） */
+.pm {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink3);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+/* × NONE — 小さめ・細字（最低限読める濃さ） */
+.pn {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink4);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+/* ⚠ WARN — 取り消し線 */
+.pw {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink3);
+  text-decoration: line-through;
+  text-decoration-color: var(--ink3);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+/* 補足テキスト — center継承 */
+.cn { display: block; font-size: 11px; color: var(--ink4); margin-top: 3px; line-height: 1.55; }
+
+/* ── FILE UPLOAD ── */
+.file-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.file-col { background: var(--bg); border-radius: var(--r); padding: 20px 18px; border: 1px solid var(--rule); }
+.file-col-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--rule2); }
+.fc-dot  { width: 10px; height: 10px; border-radius: 50%; }
+.fc-name { font-size: 14px; font-weight: 700; }
+.file-row { display: flex; gap: 8px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.file-row:last-child { border-bottom: none; }
+.fr-label { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink3); min-width: 52px; flex-shrink: 0; padding-top: 2px; }
+.fr-tags  { display: flex; flex-wrap: wrap; gap: 3px; }
+.ftag { font-family: var(--mono); font-size: 10px; padding: 1px 6px; border: 1px solid var(--rule2); border-radius: 4px; background: #fff; color: var(--ink2); }
+.ftag.star { background: var(--ink); color: #fff; border-color: var(--ink); }
+.file-cap  { font-size: 12px; color: var(--ink2); }
+.gem-note  { font-size: 11px; color: var(--gem); margin-top: 3px; display: block; font-weight: 500; }
+
+/* ── SPOTLIGHT ── */
+.spot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.spot-card { border: 1px solid #dddaf7; background: #f5f4fd; border-radius: var(--r); padding: 22px 20px; }
+.spot-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cla); margin-bottom: 8px; display: block; }
+.spot-title { font-size: 16px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+.spot-body  { font-size: 13px; color: var(--ink2); line-height: 1.7; }
+
+/* ── USE CASES ── */
+.uc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(256px, 1fr)); gap: 12px; }
+.uc-card { border: 1px solid var(--rule); border-radius: var(--r); padding: 18px 16px; background: var(--bg); transition: box-shadow 0.15s, border-color 0.15s; }
+.uc-card:hover { border-color: var(--rule2); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.uc-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 9px; border-radius: 100px; display: inline-block; margin-bottom: 10px; color: #fff; }
+.uc-tag.gpt   { background: #222; }
+.uc-tag.gem   { background: var(--gem); }
+.uc-tag.cla   { background: var(--cla); }
+.uc-tag.multi { background: #2a7a4a; }
+.uc-title { font-size: 14px; font-weight: 700; line-height: 1.3; margin-bottom: 7px; }
+.uc-desc  { font-size: 12px; color: var(--ink2); line-height: 1.7; }
+
+/* ── FOOTER ── */
+.ft { padding: 28px var(--pad); font-size: 11px; color: var(--ink3); border-top: 1px solid var(--rule); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 800px) {
+  .trio { grid-template-columns: 1fr; }
+  .trio-item { border-right: none; border-bottom: 1px solid var(--rule); }
+  .file-cols { grid-template-columns: 1fr; }
+  .spot-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-logo">AI Guide 2026</div>
+  <div class="hd-date">Updated 2026.04.24</div>
+</header>
+
+<div class="hero">
+  <div class="eye">デザイナー向け AI 比較ガイド</div>
+  <h1 class="hero-h1">
+    <span class="c-gpt">ChatGPT</span><span class="sep">/</span><span class="c-gem">Gemini</span><span class="sep">/</span><span class="c-cla">Claude</span>
+  </h1>
+</div>
+
+<div class="trio">
+  <div class="trio-item">
+    <div class="trio-dot" style="background:#222">G</div>
+    <div><div class="trio-name">ChatGPT</div><div class="trio-model">GPT-5.3 Instant / GPT-5.4 Thinking — OpenAI</div></div>
+  </div>
+  <div class="trio-item">
+    <div class="trio-dot" style="background:#1a6db5">G</div>
+    <div><div class="trio-name">Gemini</div><div class="trio-model">Gemini 3.1 Pro / Gemini 3 Flash — Google</div></div>
+  </div>
+  <div class="trio-item">
+    <div class="trio-dot" style="background:#4b42c8">C</div>
+    <div><div class="trio-name">Claude</div><div class="trio-model">Opus / Sonnet / Haiku — Anthropic</div></div>
+  </div>
+</div>
+
+<!-- 01 COMPARE -->
+<div class="sec">
+  <div class="sec-eye">01 — 機能比較</div>
+
+  <!-- LEGEND -->
+  <div class="sticky-bar">
+    <div class="legend">
+      <span class="legend-label">凡例：</span>
+      <div class="legend-item"><span class="pb" style="font-size:14px;">◎ 優れている</span></div>
+      <div class="legend-item"><span class="pg">○ 対応</span></div>
+      <div class="legend-item"><span class="pm">△ 限定的</span></div>
+      <div class="legend-item"><span class="pn">× 非対応</span></div>
+      <div class="legend-item"><span class="pw">⚠ 終了・注意</span></div>
+    </div>
+    <div class="sticky-col-head">
+      <div class="sch-cell"></div>
+      <div class="sch-cell h-gpt">ChatGPT</div>
+      <div class="sch-cell h-gem">Gemini</div>
+      <div class="sch-cell h-cla">Claude</div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+  <table class="compare">
+    <colgroup><col><col><col><col></colgroup>
+    <thead><tr>
+      <th></th>
+      <th class="h-gpt">ChatGPT</th>
+      <th class="h-gem">Gemini</th>
+      <th class="h-cla">Claude</th>
+    </tr></thead>
+    <tbody>
+
+    <tr class="grp"><td colspan="4" style="text-align:center;">基本性能</td></tr>
+    <tr>
+      <td>日本語の自然さ</td>
+      <td><span class="pg">○ 良い</span></td>
+      <td><span class="pg">○ 良い</span></td>
+      <td><span class="pb">◎ 最も自然</span><span class="cn">文体・トーンの保持が三社中最高</span></td>
+    </tr>
+    <tr>
+      <td>応答速度</td>
+      <td><span class="pb">◎ 最速クラス</span><span class="cn">Instant モード対応</span></td>
+      <td><span class="pg">○ 高速</span><span class="cn">Flash モード。無料でも常時利用可</span></td>
+      <td><span class="pm">△ 標準的</span><span class="cn">Haiku は高速、Opus は重い処理向け</span></td>
+    </tr>
+    <tr>
+      <td>大量データ処理<span class="row-sub">長文・CSV・ファイル解析</span></td>
+      <td><span class="pg">○ 対応</span><span class="cn">最大256Kトークン（Plus）</span></td>
+      <td><span class="pb">◎ 特に得意</span><span class="cn">最大100万トークン。1,500ページも一括処理可能</span></td>
+      <td><span class="pb">◎ 得意</span><span class="cn">CSV解析・グラフ化・スクリプト生成まで対応</span></td>
+    </tr>
+    <tr>
+      <td>曖昧な指示への対応</td>
+      <td><span class="pm">△ そのまま実行</span><span class="cn">速いが意図とズレることも</span></td>
+      <td><span class="pm">△ そのまま実行</span><span class="cn">速度優先で実行先行</span></td>
+      <td><span class="pb">◎ 選択肢を提示</span><span class="cn">確認してから実行。ズレが最少</span></td>
+    </tr>
+
+    <tr class="grp"><td colspan="4" style="text-align:center;">実行・操作系</td></tr>
+    <tr>
+      <td>AIエージェント機能<span class="row-sub">タスクの自動実行</span></td>
+      <td><span class="pm">△ 限定的</span><span class="cn">Codexでコーディング系のみ</span></td>
+      <td><span class="pm">△ Deep Research</span><span class="cn">調査・レポート生成特化</span></td>
+      <td><span class="pb">◎ 実行型エージェント</span><span class="cn">PCを直接操作して実行。他のAIにない唯一の機能</span></td>
+    </tr>
+    <tr>
+      <td>PC内ファイル操作</td>
+      <td><span class="pn">× 非対応</span></td>
+      <td><span class="pn">× 非対応</span></td>
+      <td><span class="pb">◎ 自動実行</span><span class="cn">Cowork タブで分類・リネーム・削除まで自動</span></td>
+    </tr>
+    <tr>
+      <td>ブラウザ自動操作</td>
+      <td><span class="pn">× 非対応</span></td>
+      <td><span class="pn">× 非対応</span></td>
+      <td><span class="pb">◎ Claude in Chrome</span><span class="cn">Chrome拡張で検索・情報収集を自動実行</span></td>
+    </tr>
+    <tr>
+      <td>コード・アプリ開発</td>
+      <td><span class="pm">△ Codex（エンジニア向け）</span></td>
+      <td><span class="pm">△ コード生成対応</span></td>
+      <td><span class="pb">◎ Code タブで完結</span><span class="cn">プロンプトだけでアプリ生成・実行。非エンジニアでも可</span></td>
+    </tr>
+
+    <tr class="grp"><td colspan="4" style="text-align:center;">コンテンツ生成</td></tr>
+    <tr>
+      <td>画像生成</td>
+      <td><span class="pb">◎ ChatGPT Images 2.0</span><span class="cn">gpt-image-2（2026/4/22）。推論統合。Image Arena 1位</span></td>
+      <td><span class="pg">○ Nano Banana 2 / Imagen 4</span><span class="cn">無料で1日100枚生成可</span></td>
+      <td><span class="pn">× 非対応</span><span class="cn">画像分析・UIフィードバックは可</span></td>
+    </tr>
+    <tr>
+      <td>動画生成</td>
+      <td><span class="pw">⚠ Sora — 2026年3月終了</span></td>
+      <td><span class="pb">◎ Veo 3.1 Fast</span><span class="cn">AI Pro以上で1日3本。現在唯一本格対応</span></td>
+      <td><span class="pn">× 非対応</span></td>
+    </tr>
+    <tr>
+      <td>YouTube要約</td>
+      <td><span class="pg">○ 対応</span></td>
+      <td><span class="pb">◎ 得意</span><span class="cn">字幕データを直接読み込み</span></td>
+      <td><span class="pn">× 非対応</span><span class="cn">テキスト起こしを渡せば要約・分析は可</span></td>
+    </tr>
+
+    <tr class="grp"><td colspan="4" style="text-align:center;">連携・カスタマイズ</td></tr>
+    <tr>
+      <td>外部サービス連携</td>
+      <td><span class="pg">○ カスタムGPT</span></td>
+      <td><span class="pb">◎ Google系と抜群</span><span class="cn">Gmail・Docs・Drive・カレンダーとシームレス連携</span></td>
+      <td><span class="pg">○ コネクタ機能</span><span class="cn">Gmail・Notion等と接続</span></td>
+    </tr>
+    <tr>
+      <td>テンプレート共有<span class="row-sub">チームで再利用</span></td>
+      <td><span class="pm">△ カスタムGPT共有</span></td>
+      <td><span class="pb">◎ Gems（無料から使える）</span><span class="cn">無料プランでも作成・共有可。権限設定あり</span></td>
+      <td><span class="pg">○ スキル機能</span><span class="cn">チームで同じ成果物を再現</span></td>
+    </tr>
+
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- 02 FILE UPLOAD -->
+<div class="sec alt">
+  <div class="sec-eye">02 — ファイルアップロード対応</div>
+  <div class="file-cols">
+    <div class="file-col">
+      <div class="file-col-head"><div class="fc-dot" style="background:#222"></div><div class="fc-name">ChatGPT</div></div>
+      <div class="file-row"><div class="fr-label">書類</div><div class="fr-tags"><span class="ftag">PDF</span><span class="ftag">DOCX</span><span class="ftag">XLSX</span><span class="ftag">PPTX</span><span class="ftag">CSV</span><span class="ftag">TXT</span></div></div>
+      <div class="file-row"><div class="fr-label">画像</div><div class="fr-tags"><span class="ftag">JPG</span><span class="ftag">PNG</span><span class="ftag">GIF</span><span class="ftag">WebP</span></div></div>
+      <div class="file-row"><div class="fr-label">コード</div><div class="fr-tags"><span class="ftag">py</span><span class="ftag">js</span><span class="ftag">ts</span><span class="ftag">html</span><span class="ftag">css</span><span class="ftag">他多数</span></div></div>
+      <div class="file-row"><div class="fr-label">上限</div><div><span class="file-cap">1ファイル最大 <strong>512MB</strong>　最大 <strong>20ファイル</strong>/メッセージ</span></div></div>
+      <div class="file-row"><div class="fr-label">特徴</div><div class="fr-tags"><span class="ftag star">Google Drive</span><span class="ftag star">OneDrive</span></div></div>
+    </div>
+    <div class="file-col">
+      <div class="file-col-head"><div class="fc-dot" style="background:#1a6db5"></div><div class="fc-name">Gemini</div></div>
+      <div class="file-row"><div class="fr-label">書類</div><div class="fr-tags"><span class="ftag">PDF</span><span class="ftag">DOCX</span><span class="ftag">XLSX</span><span class="ftag">PPTX</span><span class="ftag">CSV</span><span class="ftag">Google Docs/Sheets</span></div></div>
+      <div class="file-row"><div class="fr-label">画像</div><div class="fr-tags"><span class="ftag">JPG</span><span class="ftag">PNG</span><span class="ftag">WebP</span><span class="ftag">HEIC</span></div></div>
+      <div class="file-row">
+        <div class="fr-label">動画・音声</div>
+        <div><div class="fr-tags"><span class="ftag star">MP4</span><span class="ftag star">MOV</span><span class="ftag star">MP3</span><span class="ftag star">WAV</span></div><span class="gem-note">三社中唯一対応</span></div>
+      </div>
+      <div class="file-row"><div class="fr-label">上限</div><div><span class="file-cap">1ファイル最大 <strong>100MB</strong>（動画は2GB）　最大 <strong>10ファイル</strong>/プロンプト</span></div></div>
+      <div class="file-row"><div class="fr-label">特徴</div><div class="fr-tags"><span class="ftag star">Google Drive直結</span><span class="ftag star">GitHubリポジトリ</span></div></div>
+    </div>
+    <div class="file-col">
+      <div class="file-col-head"><div class="fc-dot" style="background:#4b42c8"></div><div class="fc-name">Claude</div></div>
+      <div class="file-row"><div class="fr-label">書類</div><div class="fr-tags"><span class="ftag">PDF</span><span class="ftag">DOCX</span><span class="ftag">XLSX</span><span class="ftag">PPTX</span><span class="ftag">CSV</span><span class="ftag">MD</span><span class="ftag">HTML</span><span class="ftag">TXT</span></div></div>
+      <div class="file-row"><div class="fr-label">画像</div><div class="fr-tags"><span class="ftag">JPG</span><span class="ftag">PNG</span><span class="ftag">GIF</span><span class="ftag">WebP</span></div></div>
+      <div class="file-row"><div class="fr-label">コード</div><div class="fr-tags"><span class="ftag">py</span><span class="ftag">js</span><span class="ftag">ts</span><span class="ftag">rb</span><span class="ftag">go</span><span class="ftag">cpp</span><span class="ftag">他多数</span></div></div>
+      <div class="file-row"><div class="fr-label">上限</div><div><span class="file-cap">1ファイル最大 <strong>30MB</strong>　最大 <strong>20ファイル</strong>/チャット</span></div></div>
+      <div class="file-row"><div class="fr-label">特徴</div><div class="fr-tags"><span class="ftag star">Projectsで永続保存</span><span class="ftag star">UIフィードバックに強い</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 CLAUDE UNIQUE -->
+<div class="sec">
+  <div class="sec-eye">03 — Claudeだけの機能</div>
+  <div class="spot-grid">
+    <div class="spot-card">
+      <span class="spot-label">Cowork タブ</span>
+      <div class="spot-title">PCファイルを直接操作・自動整理</div>
+      <p class="spot-body">デスクトップのフォルダーを指定するだけ。ファイルの中身まで読んで、分類・リネーム・削除まで自動で実行。他のAIにはできない唯一の機能。</p>
+    </div>
+    <div class="spot-card">
+      <span class="spot-label">Code タブ</span>
+      <div class="spot-title">プロンプトだけでアプリ・プラグイン開発</div>
+      <p class="spot-body">「こういうアプリを作って」と伝えるだけで、DaVinci Resolveのプラグインからインタラクティブなグラフまで生成・実行。非エンジニアでも使える。</p>
+    </div>
+    <div class="spot-card">
+      <span class="spot-label">Claude in Chrome</span>
+      <div class="spot-title">Chromeを自動で操作する</div>
+      <p class="spot-body">Chrome拡張機能として追加すれば、YouTube検索・情報収集・フォーム入力などをブラウザ上で自動実行。Claude自身がブラウズしてくれる。</p>
+    </div>
+    <div class="spot-card">
+      <span class="spot-label">Dispatch</span>
+      <div class="spot-title">スマホからPCを遠隔操作</div>
+      <p class="spot-body">外出先からスマホのClaudeアプリでMac/PCのローカルファイルにアクセス・送信が可能。OpenComputerに近いことを安全に実現。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 04 USE CASES -->
+<div class="sec alt">
+  <div class="sec-eye">04 — この仕事にはこのAI</div>
+  <div class="uc-grid">
+    <div class="uc-card"><span class="uc-tag gpt">ChatGPT</span><div class="uc-title">ラフな相談・アイデア出し</div><p class="uc-desc">速く答えが欲しい。ブレスト・調べもの・雑談的な相談はChatGPTが最速で快適。</p></div>
+    <div class="uc-card"><span class="uc-tag gpt">ChatGPT</span><div class="uc-title">画像生成・ビジュアル制作</div><p class="uc-desc">ChatGPT Images 2.0（gpt-image-2）が最新最高水準。日本語テキスト入り画像・UIモックアップ・インフォグラフィックに強い。</p></div>
+    <div class="uc-card"><span class="uc-tag gem">Gemini</span><div class="uc-title">動画・音声ファイルの分析</div><p class="uc-desc">動画・音声を直接アップして分析できる唯一のAI。YouTubeの要約もGeminiが最適。</p></div>
+    <div class="uc-card"><span class="uc-tag gem">Gemini</span><div class="uc-title">動画生成（Veo 3.1）</div><p class="uc-desc">Soraが終了した現在、動画生成が使えるのはGeminiのみ。AI Pro以上で1日3本。</p></div>
+    <div class="uc-card"><span class="uc-tag gem">Gemini</span><div class="uc-title">Googleサービス連携タスク</div><p class="uc-desc">Gmail・Docs・Drive・カレンダーを使った業務ならGemini一択。Gemsでチームテンプレートも無料で共有できる。</p></div>
+    <div class="uc-card"><span class="uc-tag cla">Claude</span><div class="uc-title">日本語・UXライティング</div><p class="uc-desc">文体・トーンが最も自然。ボタンラベル・エラーメッセージ・ビジネス文書の起草はClaudeが最高品質。</p></div>
+    <div class="uc-card"><span class="uc-tag cla">Claude</span><div class="uc-title">ファイル・フォルダーの自動整理</div><p class="uc-desc">PCのデスクトップやフォルダーを直接操作できるのはClaudeのみ。指示するだけで分類・リネーム・削除まで実行。</p></div>
+    <div class="uc-card"><span class="uc-tag cla">Claude</span><div class="uc-title">UIデザインのフィードバック</div><p class="uc-desc">スクリーンショットをアップして「UX的な改善点を3つ」と聞くだけで具体的な指摘が返ってくる。</p></div>
+    <div class="uc-card"><span class="uc-tag cla">Claude</span><div class="uc-title">専用アプリ・プラグイン開発</div><p class="uc-desc">Code タブでプロンプトを送るだけでアプリ完成。非エンジニアでもDaVinci Resolveのプラグインを作れる。</p></div>
+    <div class="uc-card"><span class="uc-tag cla">Claude</span><div class="uc-title">経費・データの自動集計</div><p class="uc-desc">GmailやAmazon注文履歴・領収書画像を読み取りExcelに自動まとめ。コネクタ×Coworkの組み合わせが強力。</p></div>
+    <div class="uc-card"><span class="uc-tag multi">ChatGPT + Gemini</span><div class="uc-title">超大量ドキュメントの解析</div><p class="uc-desc">1,500ページ超ならGemini（100万トークン）が最適。精度とコーディング処理ならClaude。用途で使い分けが現実的。</p></div>
+    <div class="uc-card"><span class="uc-tag multi">三社すべて</span><div class="uc-title">チームのテンプレート共有</div><p class="uc-desc">GeminiはGems（無料可）、ChatGPTはカスタムGPT、ClaudeはスキルとProjectsで対応。Gemsは無料から使える点が優位。</p></div>
+  </div>
+</div>
+
+<footer class="ft">
+  <span>2026年4月24日時点 ・ 各公式サイト・OpenAI / Google / Anthropic 公式情報をもとに作成</span>
+  <span>デザイナー向け AI 比較ガイド 2026</span>
+</footer>
+
+</body>
+</html>
